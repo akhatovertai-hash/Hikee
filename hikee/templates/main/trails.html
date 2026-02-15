@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trails Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script>
+    const map = L.map('map').setView([48.0, 67.0], 5); // Казахстан
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    fetch('/api/trails/')
+      .then(response => response.json())
+      .then(data => {
+        data.forEach(trail => {
+          L.marker([trail.latitude, trail.longitude])
+            .addTo(map)
+            .bindPopup(`
+              <b>${trail.name}</b><br>
+              📍 ${trail.location}<br>
+              🏔️ ${trail.length} км<br>
+              ⏱️ ${trail.time_duration} ч<br>
+              ⚙️ Сложность: ${trail.difficulty || 'Не указано'}<br>
+              <small>${trail.description || ''}</small>
+            `);
+        });
+      });
+  </script>
+</body>
+</html>

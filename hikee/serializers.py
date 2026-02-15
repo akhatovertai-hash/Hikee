@@ -1,0 +1,17 @@
+from rest_framework import serializers
+from .models import Trail
+
+class TrailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Trail
+        fields = [
+            'id',
+            'name',
+            'location',
+            'latitude',
+            'longitude',
+            'length_km',
+            'time_duration',
+            'difficulty',
+            'description'
+        ]

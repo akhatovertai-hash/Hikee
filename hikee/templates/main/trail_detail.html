@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ trail.name }} — Маршрут</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      margin: 0;
+      background: #f9fafb;
+      color: #222;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #2a9d8f, #48cae4);
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .info-box {
+      background: #f1f5f9;
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+
+    #map {
+      height: 400px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: #0077b6;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>{{ trail.name }}</h1>
+      <p>{{ trail.location }}</p>
+    </div>
+
+    <div class="content">
+      <div class="info-grid">
+        <div class="info-box"><b>Длина:</b> {{ trail.length }} км</div>
+        <div class="info-box"><b>Продолжительность:</b> {{ trail.time_duration }}</div>
+        <div class="info-box"><b>Сложность:</b> {{ trail.difficulty }}</div>
+        <div class="info-box"><b>Тип маршрута:</b> {{ trail.route_type }}</div>
+      </div>
+
+      <div class="info-box">
+        <b>Описание:</b><br>
+        {{ trail.description|default:"Описание отсутствует." }}
+      </div>
+
+      <div id="map"></div>
+    </div>
+  </div>
+
+  <a href="{% url 'trail_list' %}" class="back-link">← Назад ко всем маршрутам</a>
+
+  <!-- Безопасно передаём координаты -->
+  {{ trail.latitude|default:0|json_script:"trail-latitude" }}
+  {{ trail.longitude|default:0|json_script:"trail-longitude" }}
+  {{ trail.name|json_script:"trail-name" }}
+
+  <script>
+    const lat = JSON.parse(document.getElementById("trail-latitude").textContent);
+    const lon = JSON.parse(document.getElementById("trail-longitude").textContent);
+    const name = JSON.parse(document.getElementById("trail-name").textContent);
+
+    const map = L.map('map').setView([lat, lon], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    if (lat && lon) {
+      L.marker([lat, lon]).addTo(map)
+        .bindPopup(`<b>${name}</b><br>Маршрут находится здесь.`)
+        .openPopup();
+    } else {
+      document.getElementById('map').innerHTML = '<p style="text-align:center;">Координаты отсутствуют</p>';
+    }
+  </script>
+
+</body>
+</html>

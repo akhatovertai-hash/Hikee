@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tour.name }} | Hikee</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e8e3e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a {
+            margin: 0 15px;
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #1e8e3e;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        .tour-image {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            max-height: 400px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.4em;
+            margin-bottom: 10px;
+            color: #1e8e3e;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 1em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .meta span {
+            background: #f3f7f3;
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+
+        .description {
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #1e8e3e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            background: #166c2f;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🌲 Hikee</div>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/weather/">Погода</a>
+        <a href="/location/">Местоположение</a>
+        <a href="/tours/">Туры</a>
+        <a href="/trails/">Трейлы</a>
+    </nav>
+</header>
+
+<div class="container">
+    {% if tour.image %}
+        <img src="{{ tour.image.url }}" alt="{{ tour.name }}" class="tour-image">
+    {% endif %}
+
+    <h1>{{ tour.name }}</h1>
+
+    <div class="meta">
+        <span>📍 Место: {{ tour.location }}</span>
+        <span>📅 Дата: {{ tour.date|date:"M d, Y" }}</span>
+        <span>⚡ Сложность: {{ tour.difficulty }}</span>
+    </div>
+
+    <p class="description">{{ tour.description }}</p>
+
+    <a href="{% url 'tours_list' %}" class="back-link">← Назад к списку</a>
+</div>
+
+</body>
+</html>

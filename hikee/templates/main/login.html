@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход | Hikee</title>
+    <link rel="stylesheet" href="{% static 'des/auth.css' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+<div class="auth-container">
+    <h2>Вход</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Имя пользователя" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit">Войти</button>
+    </form>
+    <p><a href="{% url 'reset_password' %}">Забыли пароль?</a></p>
+    <p>Нет аккаунта? <a href="{% url 'register' %}">Создать</a></p>
+</div>
+</body>
+</html>

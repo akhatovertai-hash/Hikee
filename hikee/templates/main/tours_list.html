@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => AOS.init({ duration: 800, once: true }));
+  </script>
+  <title>Hikee</title>
+</head>
+
+<body class="bg-gradient-to-br from-green-100 via-blue-50 to-emerald-50 text-gray-800 min-h-screen">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center py-4 px-6">
+      <h1 class="text-2xl font-bold text-green-600 tracking-tight">
+        🌲 Hikee
+      </h1>
+      <nav class="space-x-6 text-gray-700 font-medium">
+        <a href="{% url 'index' %}" class="hover:text-green-600 transition">Главная</a>
+        <a href="/weather/" class="hover:text-green-600 transition">Погода</a>
+        <a href="/location/" class="hover:text-green-600 transition">Местоположение</a>
+        <a href="/tours/" class="hover:text-green-600 transition">Туры</a>
+        <a href="/trails/" class="hover:text-green-600 transition">Трейлы</a>
+      </nav>
+    </div>
+  </header>
+  <div class="max-w-6xl mx-auto py-12 px-6">
+    <h1 class="text-5xl font-bold text-center text-green-700 mb-12">Available Tours</h1>
+
+    <div class="grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-8">
+      {% for tour in tours %}
+      <div class="bg-white shadow-xl rounded-2xl overflow-hidden transform hover:-translate-y-2 transition duration-300">
+        <img src="{{ tour.image.url }}" alt="{{ tour.name }}" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h2 class="text-2xl font-semibold text-green-600 mb-2">{{ tour.name }}</h2>
+          <p class="text-gray-600 mb-3 line-clamp-3">{{ tour.description|truncatewords:20 }}</p>
+          <p class="text-sm text-gray-500 mb-4"><strong>Location:</strong> {{ tour.location }}</p>
+          <a href="{% url 'tour_detail' tour.id %}" class="block bg-green-500 hover:bg-green-600 text-white text-center font-medium py-2 rounded-lg transition">
+            View Details →
+          </a>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center text-gray-500 col-span-3">No tours available right now.</p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
